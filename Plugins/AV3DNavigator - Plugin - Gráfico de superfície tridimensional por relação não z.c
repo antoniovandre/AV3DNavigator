@@ -7,7 +7,7 @@ Arquivo gerador de um espaço do AV3DNavigator gráfico de superfície tridimens
 
 Argumentos: 1: primeiramente a string título e, após barra vertical "|", strings separadas por barra vertical "|" com campos separados por ponto e vírgula ";", composta da expressão em X e Y, o menor valor atribuído a "X", o maior valor atribuído a "X", o menor valor atribuído a "Y", o maior valor atribuído a "Y", e a cor RGB com os menores para vermelho, verde e azul separados por vírgula ",". 2: "grid" apenas para grid ou "fill" para polígonos preenchidos. 3: a resolução.
 
-Última atualização: 06-03-2025. Sem considerar alterações em variáveis globais.
+Última atualização: 10-12-2026. Sem considerar alterações em variáveis globais.
 */
 
 #include "antoniovandre_eval/antoniovandre.c"
@@ -59,6 +59,7 @@ int main (int argc, char * argv[])
 	char * output;
 	char * mensagemerro = "Erro.\n\nArgumentos: 1: primeiramente a string título e, após barra vertical \"|\", strings separadas por barra vertical \"|\" com campos separados por ponto e vírgula \";\", composta da expressão em X e Y, o menor valor atribuído a \"X\", o maior valor atribuído a \"X\", o menor valor atribuído a \"Y\", o maior valor atribuído a \"Y\", e a cor RGB com os menores para vermelho, verde e azul separados por vírgula \",\". 2: \"grid\" apenas para grid ou \"fill\" para polígonos preenchidos. 3: a resolução.\n";
 	char * temp;
+	char * temp2;
 
 	int precisao = antoniovandre_precisao_real ();
 
@@ -146,7 +147,13 @@ int main (int argc, char * argv[])
 
 		menorx[argi][k] = '\0';
 
-		temp = antoniovandre_eval(menorx[argi], precisao);
+		temp2 = (char *) malloc (MAXTAMANHOCAMPO);
+
+		antoniovandre_copiarstring (temp2, STRINGVAZIA);
+
+		antoniovandre_copiarstring (temp2, menorx[argi]);
+
+		temp = antoniovandre_eval(temp2, precisao);
 		menoresx[argi] = strtod(temp, &err);
 
 		if ((! strcmp(menorx[argi], "")) || (err == temp)) {printf(mensagemerro); free(temp); return NUMEROUM;}
@@ -163,7 +170,13 @@ int main (int argc, char * argv[])
 
 		maiorx[argi][l] = '\0';
 
-		temp = antoniovandre_eval(maiorx[argi], precisao);
+		temp2 = (char *) malloc (MAXTAMANHOCAMPO);
+
+		antoniovandre_copiarstring (temp2, STRINGVAZIA);
+
+		antoniovandre_copiarstring (temp2, maiorx[argi]);
+
+		temp = antoniovandre_eval(temp2, precisao);
 		maioresx[argi] = strtod(temp, &err);
 
 		if ((! strcmp(maiorx[argi], "")) || (err == temp)) {printf(mensagemerro); free(temp); return NUMEROUM;}
@@ -182,7 +195,13 @@ int main (int argc, char * argv[])
 
 		menory[argi][m] = '\0';
 
-		temp = antoniovandre_eval(menory[argi], precisao);
+		temp2 = (char *) malloc (MAXTAMANHOCAMPO);
+
+		antoniovandre_copiarstring (temp2, STRINGVAZIA);
+
+		antoniovandre_copiarstring (temp2, menory[argi]);
+
+		temp = antoniovandre_eval(temp2, precisao);
 		menoresy[argi] = strtod(temp, &err);
 
 		if ((! strcmp(menory[argi], "")) || (err == temp)) {printf(mensagemerro); free(temp); return NUMEROUM;}
@@ -199,7 +218,13 @@ int main (int argc, char * argv[])
 
 		maiory[argi][n] = '\0';
 
-		temp = antoniovandre_eval(maiory[argi], precisao);
+		temp2 = (char *) malloc (MAXTAMANHOCAMPO);
+
+		antoniovandre_copiarstring (temp2, STRINGVAZIA);
+
+		antoniovandre_copiarstring (temp2, maiory[argi]);
+
+		temp = antoniovandre_eval(temp2, precisao);
 		maioresy[argi] = strtod(temp, &err);
 
 		if ((! strcmp(maiory[argi], "")) || (err == temp)) {printf(mensagemerro); free(temp); return NUMEROUM;}
@@ -303,8 +328,6 @@ int main (int argc, char * argv[])
 		if (++argi > MAXITENS) {printf(mensagemerro); return NUMEROUM;}
 		} while (flag == NUMEROZERO);
 
-
-
 	if (! strcmp(fillstring, "grid"))
 		{
 		for (i = NUMEROZERO; i < argi; i++)
@@ -358,7 +381,13 @@ int main (int argc, char * argv[])
 
 					strcat(valorstr, tempstr);
 
-					output = antoniovandre_eval (valorstr, precisao);
+					temp2 = (char *) malloc (MAXTAMANHOCAMPO);
+
+					antoniovandre_copiarstring (temp2, STRINGVAZIA);
+
+					antoniovandre_copiarstring (temp2, valorstr);
+
+					output = antoniovandre_eval (temp2, precisao);
 
 					valor = strtold (output, & err);
 
@@ -452,7 +481,13 @@ int main (int argc, char * argv[])
 
 					strcat(valorstr, tempstr);
 
-					output = antoniovandre_eval (valorstr, precisao);
+					temp2 = (char *) malloc (MAXTAMANHOCAMPO);
+
+					antoniovandre_copiarstring (temp2, STRINGVAZIA);
+
+					antoniovandre_copiarstring (temp2, valorstr);
+
+					output = antoniovandre_eval (temp2, precisao);
 
 					valor = strtold (output, & err);
 
