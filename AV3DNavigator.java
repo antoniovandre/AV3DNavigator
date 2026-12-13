@@ -9,7 +9,7 @@
  * 
  * Sugestões ou comunicar erros: "a.vandre.g@gmail.com".
  * 
- * Licença de uso: Creative Commons Attribution Non-Commercial License V2.0.
+ * Licença de uso: Creative Commons Attribution.
  * 
  * Última atualização: 28-03-2026. Não considerando alterações em variáveis globais.
  */

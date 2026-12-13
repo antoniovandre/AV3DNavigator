@@ -5,7 +5,7 @@
  * 
  * Sugestões ou comunicar erros: "a.vandre.g@gmail.com".
  * 
- * Licença de uso: Creative Commons Attribution Non-Commercial License V2.0.
+ * Licença de uso: Creative Commons Attribution.
  * 
  * Última atualização: 14-08-2025.
  */
